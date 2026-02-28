@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Rhythm: Energy Drive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Exo+2:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-overlay">
+            <div id="hud" class="hidden">
+                <div class="stat-group">
+                    <span class="label">SCORE:</span> <span id="score-display">0</span>
+                    <span id="multiplier-display" class="hidden">x1</span>
+                </div>
+                <div class="energy-bar-container">
+                    <div class="energy-bar-fill" id="energy-bar"></div>
+                    <span class="energy-icon">⚡</span>
+                </div>
+            </div>
+
+            <div id="login-screen" class="screen">
+                <h1 class="neon-title">NEON RHYTHM<br><span class="subtitle">ENERGY DRIVE</span></h1>
+                <div class="login-form">
+                    <input type="text" id="login-name" placeholder="ENTER CODENAME" class="neon-input">
+                    <input type="number" id="login-age" placeholder="ENTER SYSTEM AGE" class="neon-input" min="1">
+                    <button id="login-btn" class="neon-btn">AUTHENTICATE</button>
+                </div>
+            </div>
+
+            <div id="homepage-screen" class="screen hidden homepage-layout">
+                <div class="homepage-left">
+                    <!-- Transparent area for the big animating player -->
+                </div>
+                <div class="homepage-right">
+                    <h2 class="welcome-text">WELCOME, <span id="player-name-display">USER</span></h2>
+                    <div class="money-display">
+                        <span class="money-icon">🪙</span> <span id="money-amount">0</span>
+                    </div>
+
+                    <button id="start-btn" class="neon-btn main-play-btn">INITIALIZE RUN</button>
+
+                    <div class="shop-container">
+                        <h3>UPGRADE CORE</h3>
+                        <div class="color-options">
+                            <button class="color-btn" data-color="#00ffff" style="--btn-color: #00ffff;">
+                                CYAN<br><span class="price">EQUIPPED</span>
+                            </button>
+                            <button class="color-btn" data-color="#33ff33" style="--btn-color: #33ff33;">
+                                LIME<br><span class="price">100 🪙</span>
+                            </button>
+                            <button class="color-btn" data-color="#ff00cc" style="--btn-color: #ff00cc;">
+                                MAGENTA<br><span class="price">250 🪙</span>
+                            </button>
+                            <button class="color-btn" data-color="#ffff00" style="--btn-color: #ffff00;">
+                                YELLOW<br><span class="price">500 🪙</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="game-over" class="screen hidden">
+                <h1 class="game-over-title">SYSTEM FAILURE</h1>
+                <p>Score: <span id="final-score">0</span></p>
+                <div id="new-record-display" class="hidden">NEW RECORD!</div>
+
+                <div class="leaderboard-container">
+                    <h3>TOP RECORDS</h3>
+                    <ul id="leaderboard-list"></ul>
+                </div>
+
+                <button id="restart-btn" class="neon-btn">REBOOT SYSTEM</button>
+            </div>
+
+            <div id="pause-screen" class="screen hidden">
+                <h2>PAUSED</h2>
+                <p>Press P or Esc to Resume</p>
+                <button id="resume-btn" class="neon-btn">RESUME</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
